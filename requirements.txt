@@ -1,0 +1,21 @@
+# Tested versions for the included serialized model bundle
+numpy>=2.0,<3.0
+pandas==2.2.3
+scikit-learn==1.8.0
+xgboost==3.1.3
+joblib>=1.5,<2.0
+threadpoolctl>=3.1,<4.0
+
+# Jupyter notebook + interactive CSV upload widget
+jupyterlab>=4.0,<5.0
+ipykernel>=6.0,<8.0
+nbformat>=5.9,<6.0
+ipywidgets>=8.1,<9.0
+
+# Optional standalone web GUI
+streamlit>=1.40,<2.0
+
+# Required for fresh unseen-demo event capture; also used by event collection
+watchdog>=4.0,<7.0
+# Optional host telemetry / collection helpers
+psutil>=5.9,<8.0
