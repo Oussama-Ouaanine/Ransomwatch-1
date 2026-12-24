@@ -4,6 +4,67 @@ RansomWatch is a local laboratory project that converts file-system metadata eve
 
 > **Scope and limitation:** the dataset is generated from controlled scenarios. The project does not detect ransomware binaries, inspect file contents, or prove detection of real ransomware families. High scores apply only to this synthetic laboratory corpus.
 
+## Guide d'installation et de lancement (jury)
+
+Les commandes ci-dessous doivent être exécutées depuis la racine du projet. Python 3.11 ou une version plus récente est requis.
+
+### 1. Télécharger le projet et installer les dépendances
+
+```bash
+git clone https://github.com/Oussama-Ouaanine/Ransomwatch-1.git
+cd Ransomwatch-1
+python -m venv .venv
+```
+
+Activer l'environnement virtuel, puis installer les dépendances :
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 2. Générer les fichiers de démonstration et lancer l'application
+
+Le modèle entraîné est déjà fourni dans `artifacts/model_bundle.joblib`. Générez un nouvel échantillon de démonstration, puis lancez l'interface :
+
+```bash
+python scripts/generate_unseen_demo.py
+streamlit run app.py
+```
+
+Ouvrez `http://localhost:8501`, puis téléversez `demo_events.csv` et `demo_windows.csv` depuis le même dossier `data/unseen_demo_<run_id>/`. Le fichier `demo_ground_truth.csv` est facultatif et sert uniquement à afficher les résultats d'évaluation. Le générateur crée et surveille uniquement des fichiers factices dans son bac à sable local.
+
+Pour utiliser le notebook interactif à la place de l'application web :
+
+```bash
+jupyter lab
+```
+
+Ouvrez `04_csv_inference_demo.ipynb` dans le navigateur et suivez les étapes de téléversement de la cellule 1. La cellule 2 peut aussi démarrer l'interface Streamlit.
+
+### Scripts d'exécution
+
+| Commande | Utilité |
+|---|---|
+| `python scripts/generate_unseen_demo.py` | Génère des sessions inédites et les trois CSV requis pour la démonstration. Ajouter `--sessions-per-scenario 5` pour augmenter l'échantillon. |
+| `streamlit run app.py` | Démarre l'interface web de triage. |
+| `jupyter lab` | Démarre JupyterLab pour exécuter les notebooks, notamment `04_csv_inference_demo.ipynb`. |
+| `python scripts/prepare_test_csv.py` | Recrée le jeu de test séparé par session à partir de `data/windows.csv`. |
+| `python scripts/export_presentation_figures.py` | Régénère les graphiques HTML à partir des données et résultats existants. |
+
+Les dépendances Python sont regroupées dans [`requirements.txt`](requirements.txt). Le fichier comprend les bibliothèques de calcul et de machine learning, JupyterLab et ses widgets, Streamlit pour l'interface web, ainsi que Watchdog pour la collecte des événements du système de fichiers. Installez-les avec `python -m pip install -r requirements.txt`.
+
 
 ## Recommended classroom demonstration — generate a fresh event/window pair
 
