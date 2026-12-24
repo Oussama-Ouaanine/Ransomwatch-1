@@ -1,0 +1,22 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Held-out confusion matrices</title><style>
+:root { color-scheme: light; }
+.rw-figure { box-sizing:border-box; width:100%; max-width:1120px; margin:14px auto 22px;
+  padding:20px 22px 16px; background:#fff; border:1px solid #d9dee7; border-radius:10px;
+  color:#202733; font-family:Arial,Helvetica,sans-serif; box-shadow:0 2px 8px rgba(25,35,50,.06); }
+.rw-title { font-size:20px; font-weight:700; margin:0 0 5px; color:#202733; }
+.rw-subtitle { color:#596579; font-size:13px; margin:0 0 12px; line-height:1.45; }
+.rw-svg { display:block; width:100%; height:auto; }
+.rw-note { margin-top:10px; color:#596579; font-size:12px; line-height:1.5; }
+.rw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; align-items:stretch; }
+.rw-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:9px; }
+.rw-table th,.rw-table td { border:1px solid #dfe4eb; padding:8px 10px; text-align:right; }
+.rw-table th:first-child,.rw-table td:first-child { text-align:left; }
+.rw-table th { background:#f2f5f9; color:#303a49; }
+.rw-cm { width:100%; border-collapse:separate; border-spacing:5px; table-layout:fixed; }
+.rw-cm th { font-size:11px; color:#596579; font-weight:600; padding:5px 2px; }
+.rw-cm td { text-align:center; padding:14px 5px; border-radius:7px; font-size:22px; font-weight:700; }
+.rw-cm .rw-cm-sub { display:block; font-size:10px; font-weight:500; margin-top:3px; }
+.rw-cm-card { border:1px solid #e0e5ec; border-radius:8px; padding:12px; background:#fbfcfe; }
+.rw-cm-card h3 { font-size:15px; margin:0 0 6px; }
+@media(max-width:640px) { .rw-figure{padding:14px 10px;} .rw-title{font-size:17px;} }
+</style></head><body style='margin:0;padding:18px;background:#f5f7fa'><section class='rw-figure'><h2 class='rw-title'>Confusion matrices — exact window counts</h2><p class='rw-subtitle'>Rows are ground truth; columns are predictions. Counts are exact, with percentages of the complete test set.</p><div class='rw-grid'><div class='rw-cm-card'><h3>Baseline</h3><table class='rw-cm'><tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr><tr><th>True benign</th><td style='background:#dceaf7;color:#1f3c5b'>1,432<span class='rw-cm-sub'>51.49% of all rows</span></td><td style='background:#fbe6df;color:#8d321e'>0<span class='rw-cm-sub'>0.00% of all rows</span></td></tr><tr><th>True attack</th><td style='background:#fbe6df;color:#8d321e'>1,349<span class='rw-cm-sub'>48.51% of all rows</span></td><td style='background:#dceaf7;color:#1f3c5b'>0<span class='rw-cm-sub'>0.00% of all rows</span></td></tr></table><p class='rw-note'>TN=1,432 · FP=0 · FN=1,349 · TP=0 · Total=2,781</p></div><div class='rw-cm-card'><h3>Random Forest</h3><table class='rw-cm'><tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr><tr><th>True benign</th><td style='background:#dceaf7;color:#1f3c5b'>1,341<span class='rw-cm-sub'>48.22% of all rows</span></td><td style='background:#fbe6df;color:#8d321e'>91<span class='rw-cm-sub'>3.27% of all rows</span></td></tr><tr><th>True attack</th><td style='background:#fbe6df;color:#8d321e'>91<span class='rw-cm-sub'>3.27% of all rows</span></td><td style='background:#dceaf7;color:#1f3c5b'>1,258<span class='rw-cm-sub'>45.24% of all rows</span></td></tr></table><p class='rw-note'>TN=1,341 · FP=91 · FN=91 · TP=1,258 · Total=2,781</p></div><div class='rw-cm-card'><h3>XGBoost</h3><table class='rw-cm'><tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr><tr><th>True benign</th><td style='background:#dceaf7;color:#1f3c5b'>1,345<span class='rw-cm-sub'>48.36% of all rows</span></td><td style='background:#fbe6df;color:#8d321e'>87<span class='rw-cm-sub'>3.13% of all rows</span></td></tr><tr><th>True attack</th><td style='background:#fbe6df;color:#8d321e'>99<span class='rw-cm-sub'>3.56% of all rows</span></td><td style='background:#dceaf7;color:#1f3c5b'>1,250<span class='rw-cm-sub'>44.95% of all rows</span></td></tr></table><p class='rw-note'>TN=1,345 · FP=87 · FN=99 · TP=1,250 · Total=2,781</p></div></div></section></body></html>
