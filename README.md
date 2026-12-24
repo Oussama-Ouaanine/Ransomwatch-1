@@ -4,11 +4,11 @@ RansomWatch is a local laboratory project that converts file-system metadata eve
 
 > **Scope and limitation:** the dataset is generated from controlled scenarios. The project does not detect ransomware binaries, inspect file contents, or prove detection of real ransomware families. High scores apply only to this synthetic laboratory corpus.
 
-## Guide d'installation et de lancement (jury)
+## Installation and launch guide
 
-Les commandes ci-dessous doivent être exécutées depuis la racine du projet. Python 3.11 ou une version plus récente est requis.
+Run the commands below from the project root. Python 3.11 or newer is required.
 
-### 1. Télécharger le projet et installer les dépendances
+### 1. Download the project and install dependencies
 
 ```bash
 git clone https://github.com/Oussama-Ouaanine/Ransomwatch-1.git
@@ -16,7 +16,7 @@ cd Ransomwatch-1
 python -m venv .venv
 ```
 
-Activer l'environnement virtuel, puis installer les dépendances :
+Activate the virtual environment, then install the dependencies:
 
 **Windows PowerShell**
 
@@ -34,36 +34,36 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 2. Générer les fichiers de démonstration et lancer l'application
+### 2. Generate the demo files and launch the application
 
-Le modèle entraîné est déjà fourni dans `artifacts/model_bundle.joblib`. Générez un nouvel échantillon de démonstration, puis lancez l'interface :
+The trained model is already provided in `artifacts/model_bundle.joblib`. Generate a fresh demo sample, then launch the interface:
 
 ```bash
 python scripts/generate_unseen_demo.py
 streamlit run app.py
 ```
 
-Ouvrez `http://localhost:8501`, puis téléversez `demo_events.csv` et `demo_windows.csv` depuis le même dossier `data/unseen_demo_<run_id>/`. Le fichier `demo_ground_truth.csv` est facultatif et sert uniquement à afficher les résultats d'évaluation. Le générateur crée et surveille uniquement des fichiers factices dans son bac à sable local.
+Open `http://localhost:8501`, then upload `demo_events.csv` and `demo_windows.csv` from the same `data/unseen_demo_<run_id>/` folder. The `demo_ground_truth.csv` file is optional and is used only to display evaluation results. The generator creates and monitors only dummy files in its local sandbox.
 
-Pour utiliser le notebook interactif à la place de l'application web :
+To use the interactive notebook instead of the web application:
 
 ```bash
 jupyter lab
 ```
 
-Ouvrez `04_csv_inference_demo.ipynb` dans le navigateur et suivez les étapes de téléversement de la cellule 1. La cellule 2 peut aussi démarrer l'interface Streamlit.
+Open `04_csv_inference_demo.ipynb` in the browser and follow the upload steps in cell 1. Cell 2 can also start the Streamlit interface.
 
-### Scripts d'exécution
+### Execution scripts
 
-| Commande | Utilité |
+| Command | Purpose |
 |---|---|
-| `python scripts/generate_unseen_demo.py` | Génère des sessions inédites et les trois CSV requis pour la démonstration. Ajouter `--sessions-per-scenario 5` pour augmenter l'échantillon. |
-| `streamlit run app.py` | Démarre l'interface web de triage. |
-| `jupyter lab` | Démarre JupyterLab pour exécuter les notebooks, notamment `04_csv_inference_demo.ipynb`. |
-| `python scripts/prepare_test_csv.py` | Recrée le jeu de test séparé par session à partir de `data/windows.csv`. |
-| `python scripts/export_presentation_figures.py` | Régénère les graphiques HTML à partir des données et résultats existants. |
+| `python scripts/generate_unseen_demo.py` | Generates unseen sessions and the three CSV files required for the demo. Add `--sessions-per-scenario 5` to increase the sample size. |
+| `streamlit run app.py` | Starts the web triage interface. |
+| `jupyter lab` | Starts JupyterLab to run the notebooks, including `04_csv_inference_demo.ipynb`. |
+| `python scripts/prepare_test_csv.py` | Recreates the session-separated test set from `data/windows.csv`. |
+| `python scripts/export_presentation_figures.py` | Regenerates HTML charts from the existing data and results. |
 
-Les dépendances Python sont regroupées dans [`requirements.txt`](requirements.txt). Le fichier comprend les bibliothèques de calcul et de machine learning, JupyterLab et ses widgets, Streamlit pour l'interface web, ainsi que Watchdog pour la collecte des événements du système de fichiers. Installez-les avec `python -m pip install -r requirements.txt`.
+The Python dependencies are grouped in [`requirements.txt`](requirements.txt). The file includes numerical and machine-learning libraries, JupyterLab and its widgets, Streamlit for the web interface, and Watchdog for file-system event collection. Install them with `python -m pip install -r requirements.txt`.
 
 
 ## Recommended classroom demonstration — generate a fresh event/window pair
