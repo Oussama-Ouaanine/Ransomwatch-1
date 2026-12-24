@@ -1,0 +1,28 @@
+model,scenario,type,sessions,alerted_sessions,alert_rate_pct,interpretation
+Baseline,backup,benign activity,5,0,0.0,false-alarm rate
+Random Forest,backup,benign activity,5,0,0.0,false-alarm rate
+XGBoost,backup,benign activity,5,0,0.0,false-alarm rate
+Baseline,batch_rename,benign activity,5,0,0.0,false-alarm rate
+Random Forest,batch_rename,benign activity,5,0,0.0,false-alarm rate
+XGBoost,batch_rename,benign activity,5,0,0.0,false-alarm rate
+Baseline,bulk_edit,benign activity,5,0,0.0,false-alarm rate
+Random Forest,bulk_edit,benign activity,5,2,40.0,false-alarm rate
+XGBoost,bulk_edit,benign activity,5,4,80.0,false-alarm rate
+Baseline,compression,benign activity,5,0,0.0,false-alarm rate
+Random Forest,compression,benign activity,5,0,0.0,false-alarm rate
+XGBoost,compression,benign activity,5,0,0.0,false-alarm rate
+Baseline,copy,benign activity,5,0,0.0,false-alarm rate
+Random Forest,copy,benign activity,5,0,0.0,false-alarm rate
+XGBoost,copy,benign activity,5,0,0.0,false-alarm rate
+Baseline,mass_modification,simulated attack,25,0,0.0,detection rate
+Random Forest,mass_modification,simulated attack,25,25,100.0,detection rate
+XGBoost,mass_modification,simulated attack,25,25,100.0,detection rate
+Baseline,normal,benign activity,5,0,0.0,false-alarm rate
+Random Forest,normal,benign activity,5,0,0.0,false-alarm rate
+XGBoost,normal,benign activity,5,0,0.0,false-alarm rate
+Baseline,office_save,benign activity,5,0,0.0,false-alarm rate
+Random Forest,office_save,benign activity,5,0,0.0,false-alarm rate
+XGBoost,office_save,benign activity,5,0,0.0,false-alarm rate
+Baseline,save_all,benign activity,5,0,0.0,false-alarm rate
+Random Forest,save_all,benign activity,5,0,0.0,false-alarm rate
+XGBoost,save_all,benign activity,5,0,0.0,false-alarm rate

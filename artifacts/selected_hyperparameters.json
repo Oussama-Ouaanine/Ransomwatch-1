@@ -1,0 +1,25 @@
+{
+  "Baseline": {
+    "strategy": "prior",
+    "threshold": 0.5
+  },
+  "Random Forest": {
+    "n_estimators": 100,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "max_features": 0.7,
+    "max_depth": 8,
+    "class_weight": "balanced_subsample"
+  },
+  "XGBoost": {
+    "subsample": 0.9,
+    "scale_pos_weight": 1.1684,
+    "reg_lambda": 3,
+    "n_estimators": 200,
+    "min_child_weight": 1,
+    "max_depth": 4,
+    "learning_rate": 0.08,
+    "gamma": 0.1,
+    "colsample_bytree": 0.75
+  }
+}

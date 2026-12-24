@@ -1,0 +1,9 @@
+RansomWatch independent blind demo dataset
+Source: demo_unseen_events.csv
+Source SHA-256: b9bfb5dd35963234d89ba2099c455a16d5a97c7a962d68f3a91740b78c561ef3
+Training sessions: 520
+Independent demo sessions: 65
+Overlapping session IDs: 0
+Demo windows: 1193
+Window class counts: {'0': 652, '1': 541}
+Input CSV excludes label and scenario. Ground truth is stored separately.

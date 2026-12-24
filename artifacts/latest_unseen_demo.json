@@ -1,0 +1,8 @@
+{
+  "run_id": "20261224_123050_d8b4a9",
+  "output_dir": "data\\unseen_demo_20261224_123050_d8b4a9",
+  "events_csv": "data\\unseen_demo_20261224_123050_d8b4a9\\demo_events.csv",
+  "windows_csv": "data\\unseen_demo_20261224_123050_d8b4a9\\demo_windows.csv",
+  "ground_truth_csv": "data\\unseen_demo_20261224_123050_d8b4a9\\demo_ground_truth.csv",
+  "manifest": "data\\unseen_demo_20261224_123050_d8b4a9\\manifest.json"
+}

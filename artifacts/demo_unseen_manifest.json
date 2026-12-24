@@ -1,0 +1,44 @@
+{
+  "source_file": "demo_unseen_events.csv",
+  "source_sha256": "b9bfb5dd35963234d89ba2099c455a16d5a97c7a962d68f3a91740b78c561ef3",
+  "training_source_file": "events.csv",
+  "demo_sessions": 65,
+  "training_sessions": 520,
+  "overlapping_session_ids": 0,
+  "windows": 1193,
+  "features": [
+    "total_events",
+    "created",
+    "modified",
+    "renamed",
+    "unique_files",
+    "unique_extensions",
+    "created_ratio",
+    "modified_ratio",
+    "renamed_ratio",
+    "modified_per_s",
+    "existing_modified",
+    "extension_changes",
+    "active_seconds",
+    "files_20s",
+    "sustained_seconds"
+  ],
+  "window_class_counts": {
+    "0": 652,
+    "1": 541
+  },
+  "scenario_session_counts": {
+    "backup|label=0": 5,
+    "batch_rename|label=0": 5,
+    "bulk_edit|label=0": 5,
+    "compression|label=0": 5,
+    "copy|label=0": 5,
+    "mass_modification|label=1": 25,
+    "normal|label=0": 5,
+    "office_save|label=0": 5,
+    "save_all|label=0": 5
+  },
+  "model_input_file": "demo_unseen_input.csv",
+  "ground_truth_file": "demo_unseen_ground_truth.csv",
+  "note": "Independent synthetic sessions generated with a separate seed. The model input contains no label or scenario column. Ground truth is joined only after prediction for evaluation."
+}
